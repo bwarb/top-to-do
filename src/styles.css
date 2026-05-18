@@ -1,0 +1,314 @@
+body {
+    /* background-color: #130a2dce; */
+    background-color: #ddd8c8;
+    color: black;
+    font-family: Montserrat, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+#container {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    min-height: 100vh;
+}
+
+.project {
+    display:flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/*NOTWORKING- .project .completedCard:before {
+    border: 1px solid gray;
+} */
+
+.card {
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 5px;
+    width:15rem;
+    height:2rem;
+    /* display: flex;
+    justify-content: space-between;
+    align-items: center; */
+    box-shadow: 7px 7px 0 #000000;
+    transition: 0.4s ease;
+    background-color: rgb(163, 163, 163);
+    overflow:hidden;
+}
+.card .cardHeader {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.compactCard:hover {
+    translate: 10px;
+    transition: all 0.4s ease;
+}
+
+.expandedCard {
+    height:auto;
+    display: flex;
+    flex-direction: column;
+    translate:10px;
+}
+
+.expandedCard.expandedCard p, ul {
+    margin: 5px 12px 5px 12px;
+    font-size: 12px;
+}
+
+
+h1 {
+    font-size: 24px;
+    font-weight:750;
+}
+
+h5 {
+    margin-top: 0.5em;
+    margin-left: 1em;
+    font-size:large;
+    margin-bottom:9px;
+    font-size:12px;
+}
+
+.card p {
+    margin-right:18px;
+    font-size:10px;
+    font-weight:500;
+}
+
+hr {
+    flex-basis: 100%;
+    margin-right: calc(-1 * 1rem);
+}
+
+.completedCard {
+    background-color: rgb(76, 76, 76);
+}
+
+#projectContainer {
+    display:grid;
+    grid-auto-flow: column;
+    grid-auto-columns:250px;
+    gap:16px;
+    overflow-x:auto;
+}
+
+
+#addProjectButton {
+    background-color: white;
+    mask-image: url("assets/add-column-svgrepo-com.svg");
+    width:40px;
+    height:40px;
+    mask-size:contain;
+    margin-top:15px;
+    margin-left:10px;
+}
+
+button:hover {
+    background-color: rgb(188, 188, 188);
+}
+
+#addProjectButton:active {
+    background-color: gray;
+}
+
+#newTaskButton {
+    background-color: white;
+    mask-image: url("assets/add-row-svgrepo-com.svg");
+    width:40px;
+    height:40px;
+    mask-size:contain;
+}
+
+#newTaskButton:hover {
+    background-color: rgb(188, 188, 188);
+}
+
+#newTaskButton:active {
+    background-color: gray;
+}
+/* #newTaskButton {
+    border-radius: 30px;
+    background-color: #fbeee0;
+    align-self: baseline;
+    color: #422800;
+    padding: 5px 15px 5px 15px;
+    border:2px solid gray;
+    box-shadow: #9e968a 2px 2px 0 0;
+    font-weight: 600;
+    padding: 0 14px;
+    line-height: 30px;
+}
+
+#newTaskButton:hover {
+  background-color: #fbeee0d7;
+}
+
+#newTaskButton:active {
+  box-shadow: #422800 2px 2px 0 0;
+  transform: translate(2px, 2px);
+} */
+
+.pastDueTask {
+    background-color: red;
+    color: black;
+}
+
+.dueTodayTask {
+    background-color: orange;
+    color:black;
+}
+
+.dueThisWeekTask {
+    background-color: rgba(255, 255, 0, 0.937);
+    color:black
+}
+
+.dueThisMonthTask {
+    background-color: rgba(0, 239, 0, 0.879);
+    color:black
+}
+
+:modal {
+    box-shadow: 7px 7px 0 #000000;
+    border-radius: 5px;
+    background-color: rgba(255, 68, 0, 0.474);
+    position: fixed;
+    top: -79%;
+}
+
+.editButton {
+    background-color: white;
+    mask-image: url("assets/edit-svgrepo-com.svg");
+    width:18px;
+    height:18px;
+    mask-size:contain;
+    border:none;
+    /* margin-top:15px;
+    margin-left:10px; */
+}
+
+.toggleCompletion {
+    background-color: white;
+    mask-image: url("assets/complete-svgrepo-com.svg");
+    width:18px;
+    height: 18px;
+    mask-size: contain;
+    border:none;
+    margin-right:0.2rem;
+}
+
+.deleteTask {
+    background-color: white;
+    mask-image: url("assets/delete-svgrepo-com.svg");
+    width:20px;
+    height:20px;
+    mask-size:contain;
+    border:none;
+    /* margin-top:15px;
+    margin-left:10px; */
+}
+
+.cardControls {
+    justify-self: end;
+    display:flex;
+    gap:0.1rem;
+    align-items: center;
+    margin: 0.3rem;
+}
+
+li {
+    list-style-type: none;
+    display:flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.completedSubtask {
+    text-decoration: line-through;
+}
+
+.completedSubtask button {
+    background-color: white;
+    mask-image: url("assets/checkbox-check-svgrepo-com.svg");
+    width:14px;
+    height:14px;
+    mask-size:contain;
+    border:none;
+}
+
+.pendingSubtask button{
+    background-color: white;
+    mask-image: url("assets/checkbox-unchecked-svgrepo-com.svg");
+    width:14px;
+    height:14px;
+    mask-size:contain;
+    border:none;
+}
+
+.addSubtaskBtn button{
+    background-color: white;
+    mask-image: url("assets/add-square-svgrepo-com.svg");
+    width:12px;
+    height:12px;
+    mask-size:contain;
+    border:none;
+}
+
+.addSubtaskBtn {
+    color:white;
+    translate:1px;
+}
+
+li button:hover {
+    background-color: rgb(188, 188, 188);
+}
+li button:active {
+    background-color: gray;
+}
+
+.hover-removeSubtask {
+    display:none;
+
+}
+li:hover .hover-removeSubtask {
+    display:inline-block;
+    background-color: white;
+    mask-image: url("assets/circled-x-svgrepo-com.svg");
+    width:12px;
+    height:12px;
+    mask-size:contain;
+    border:none;
+}
+
+li .hover-removeSubtask:hover {
+    background-color: rgb(188, 188, 188);
+}
+
+li .hover-removeSubtask:active {
+    background-color: gray;
+}
+
+.removeProjectBtn {
+    display:none;
+    margin-left: 0.5rem;
+}
+
+h1:hover .removeProjectBtn {
+    display:inline-block;
+    background-color: white;
+    mask-image: url("assets/circled-x-svgrepo-com.svg");
+    width:20px;
+    height:20px;
+    mask-size:contain;
+    border:none;
+}
+
+h1 .removeProjectBtn:hover {
+    background-color: rgb(188, 188, 188);
+}
+
+h1 .removeProjectBtn:active {
+    background-color: gray;
+}

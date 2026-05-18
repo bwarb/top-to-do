@@ -1,0 +1,32 @@
+{
+  "name": "top-to-do",
+  "version": "1.0.0",
+  "description": "The Odin Project JavaScript project- To-Do list web application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "serve": "webpack serve --open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bwarb/top-to-do.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bwarb/top-to-do/issues"
+  },
+  "homepage": "https://github.com/bwarb/top-to-do#readme",
+  "devDependencies": {
+    "css-loader": "^7.1.4",
+    "html-webpack-plugin": "^5.6.6",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0"
+  }
+}
